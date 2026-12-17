@@ -23,3 +23,26 @@ class WindowTests(unittest.TestCase):
         for width in (0, -1, float("nan"), float("inf")):
             with self.assertRaises(ValueError):
                 window_image([0], 0, width, 0, 1)
+
+    def test_invalid_pixels_and_calibration(self):
+        for pixels, slope, intercept in [
+            ([], 1, 0), ([np.nan], 1, 0), ([np.inf], 1, 0),
+            ([1], 0, 0), ([1], np.inf, 0), ([1], 1, np.nan),
+            ([1e308], 2, 0),
+        ]:
+            with self.subTest(pixels=pixels, slope=slope, intercept=intercept):
+                with self.assertRaises(ValueError):
+                    window_image(pixels, 0, 200, intercept, slope)
+
+    def test_invalid_center_and_unrepresentable_window(self):
+        for center, width in [(np.nan, 10), (np.inf, 10), (1e308, 1), (1e308, 1.7e308)]:
+            with self.subTest(center=center, width=width):
+                with self.assertRaises(ValueError):
+                    window_image([0], center, width, 0, 1, rescale=True)
+
+    def test_window_never_changes_hu_measurements(self):
+        pixels = np.array([-100, 0, 100], dtype=np.int16)
+        a, hu_a = window_image(pixels, 0, 50, -10, 2, rescale=True)
+        b, hu_b = window_image(pixels, 0, 500, -10, 2, rescale=True)
+        np.testing.assert_array_equal(hu_a, hu_b)
+        self.assertFalse(np.array_equal(a, b))
