@@ -1,11 +1,13 @@
 # Imagerie médicale · Visionneuse DICOM et classification de radiographies
 
-[**Essayer le laboratoire de seuils**](https://ai-chatbot-frontend-bay.vercel.app/labs/seuil.html) · [Protocole, résultats et limites](research/README.md) · [Code du modèle](pneumonia.py)
+[**Essayer le laboratoire de seuils**](https://ai-chatbot-frontend-bay.vercel.app/labs/seuil.html) · [Essayer le scanner](https://ai-chatbot-frontend-bay.vercel.app/labs/scanner.html) · [Protocole, résultats et limites](research/README.md) · [Code du modèle](pneumonia.py)
 
 La visionneuse propose deux expériences indépendantes.
 
 - **Radiographies pédiatriques.** Une régression logistique distingue les étiquettes « normal » et « pneumonie » sur PneumoniaMNIST. Le modèle a manqué 10 des 390 images positives et produit 79 fausses alertes sur 234 images normales. On peut examiner ces erreurs dans la visionneuse locale.
 - **Scanner.** Réglez le centre et la largeur de la fenêtre sur un objet synthétique ou une coupe CT DICOM monochrome non compressée de 16 bits. Le modèle de radiographie est désactivé pour les imports.
+
+![Sensibilité et spécificité selon le seuil de classification](research/thresholds.png)
 
 Prototype pédagogique sans validation clinique. N’utilisez aucune donnée personnelle et ne prenez aucune décision médicale à partir de ces résultats.
 

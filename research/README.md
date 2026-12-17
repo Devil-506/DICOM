@@ -31,4 +31,6 @@ python pneumonia.py reproduce
 python -m unittest test_pneumonia viewer_checks
 ```
 
+Pour recréer la figure du README à partir des mesures, lancer `python research/plot.py`.
+
 Les [poids](weights.json) sont des coefficients numériques en JSON. Le [rapport](metrics.json) inclut 99 seuils exploratoires, les effectifs et les empreintes. [Code d’entraînement](../pneumonia.py). Les résultats sont issus d’une exécution avec scikit-learn 1.8.0. Développement assisté par IA.
