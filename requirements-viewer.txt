@@ -1,0 +1,5 @@
+-r requirements.txt
+streamlit>=1.50,<2
+pillow>=10,<13
+pyarrow>=16,<27
+scikit-learn>=1.5,<1.9

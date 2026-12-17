@@ -1,4 +1,28 @@
-# Imagerie médicale · Traitement de coupes DICOM en Python
+# Imagerie médicale · Visionneuse DICOM et classification de radiographies
+
+[**Essayer le laboratoire de seuils**](https://ai-chatbot-frontend-bay.vercel.app/labs/seuil.html) · [Protocole, résultats et limites](research/README.md) · [Code du modèle](pneumonia.py)
+
+La visionneuse propose deux expériences indépendantes.
+
+- **Radiographies pédiatriques.** Une régression logistique distingue les étiquettes « normal » et « pneumonie » sur PneumoniaMNIST. Le modèle a manqué 10 des 390 images positives et produit 79 fausses alertes sur 234 images normales. On peut examiner ces erreurs dans la visionneuse locale.
+- **Scanner.** Réglez le centre et la largeur de la fenêtre sur un objet synthétique ou une coupe CT DICOM monochrome non compressée de 16 bits. Le modèle de radiographie est désactivé pour les imports.
+
+Prototype pédagogique sans validation clinique. N’utilisez aucune donnée personnelle et ne prenez aucune décision médicale à partir de ces résultats.
+
+## Lancer la visionneuse locale
+
+Avec Python 3.12 dans un environnement virtuel actif, exécuter ces commandes depuis la racine du dépôt.
+
+```sh
+python -m pip install -r requirements-viewer.txt
+python pneumonia.py samples
+python -m streamlit run viewer.py --server.address 127.0.0.1 --server.maxUploadSize 10
+```
+
+La deuxième commande télécharge environ 15 Mo de données publiques. Elle est facultative pour le scanner et les statistiques agrégées. La visionneuse utilise les poids enregistrés pour calculer les scores des 624 images de test vérifiées. Elle ne transmet pas les fichiers locaux à un service de prédiction. Gardez le serveur sur la boucle locale.
+
+## Travaux pratiques de tomodensitométrie
+
 
 Comment faire apparaître de faibles écarts de densité sur une coupe de scanner ? Cette série de travaux pratiques explore la conversion en unités Hounsfield (HU), le fenêtrage et la mesure de régions d’intérêt (ROI).
 

@@ -1,0 +1,1051 @@
+{
+  "source": "https://huggingface.co/datasets/adrianrm/pneumoniamnist/resolve/773fc92acdd0f62b48ca283b378aa93d54618f5c",
+  "sha256": {
+    "train": "ea21c2ef9f38cbaa2b1009d23e3bc8837aaf4070d6a990c6ac7e140c3166d2c5",
+    "val": "1d126a05f7d7f59c31956656c2da9e58c6b81ee1d4053eef4cfc1f8d5e83acf5",
+    "test": "3c83ff3d8c354ad18171a17760bc39151ef1ec7ad8de17a44f87ff4cc9930867"
+  },
+  "sklearn": "1.8.0",
+  "original_train_counts": [
+    1214,
+    3494
+  ],
+  "unique_test_images": 621,
+  "unique_validation_images": 524,
+  "counts_normal_pneumonia": [
+    [
+      1213,
+      3469
+    ],
+    [
+      135,
+      389
+    ],
+    [
+      234,
+      390
+    ]
+  ],
+  "shared_pixel_hashes": {
+    "train_val": 8,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "validation": {
+    "threshold": 0.43,
+    "tn": 128,
+    "fp": 7,
+    "fn": 16,
+    "tp": 373,
+    "sensitivity": 0.9588688946015425,
+    "specificity": 0.9481481481481482,
+    "balanced_accuracy": 0.9535085213748453
+  },
+  "test": {
+    "threshold": 0.43,
+    "tn": 155,
+    "fp": 79,
+    "fn": 10,
+    "tp": 380,
+    "sensitivity": 0.9743589743589743,
+    "specificity": 0.6623931623931624,
+    "balanced_accuracy": 0.8183760683760684,
+    "roc_auc": 0.9204689896997589,
+    "auc_interval": [
+      0.8938447042795493,
+      0.942775313703637
+    ]
+  },
+  "sweep": [
+    {
+      "threshold": 0.01,
+      "tn": 25,
+      "fp": 209,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.10683760683760683,
+      "balanced_accuracy": 0.5534188034188035
+    },
+    {
+      "threshold": 0.02,
+      "tn": 44,
+      "fp": 190,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.18803418803418803,
+      "balanced_accuracy": 0.594017094017094
+    },
+    {
+      "threshold": 0.03,
+      "tn": 52,
+      "fp": 182,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.2222222222222222,
+      "balanced_accuracy": 0.6111111111111112
+    },
+    {
+      "threshold": 0.04,
+      "tn": 59,
+      "fp": 175,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.25213675213675213,
+      "balanced_accuracy": 0.6260683760683761
+    },
+    {
+      "threshold": 0.05,
+      "tn": 63,
+      "fp": 171,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.2692307692307692,
+      "balanced_accuracy": 0.6346153846153846
+    },
+    {
+      "threshold": 0.06,
+      "tn": 74,
+      "fp": 160,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.3162393162393162,
+      "balanced_accuracy": 0.6581196581196581
+    },
+    {
+      "threshold": 0.07,
+      "tn": 83,
+      "fp": 151,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.3547008547008547,
+      "balanced_accuracy": 0.6773504273504274
+    },
+    {
+      "threshold": 0.08,
+      "tn": 85,
+      "fp": 149,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.36324786324786323,
+      "balanced_accuracy": 0.6816239316239316
+    },
+    {
+      "threshold": 0.09,
+      "tn": 92,
+      "fp": 142,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.39316239316239315,
+      "balanced_accuracy": 0.6965811965811965
+    },
+    {
+      "threshold": 0.1,
+      "tn": 95,
+      "fp": 139,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.405982905982906,
+      "balanced_accuracy": 0.7029914529914529
+    },
+    {
+      "threshold": 0.11,
+      "tn": 97,
+      "fp": 137,
+      "fn": 0,
+      "tp": 390,
+      "sensitivity": 1.0,
+      "specificity": 0.41452991452991456,
+      "balanced_accuracy": 0.7072649572649573
+    },
+    {
+      "threshold": 0.12,
+      "tn": 101,
+      "fp": 133,
+      "fn": 2,
+      "tp": 388,
+      "sensitivity": 0.9948717948717949,
+      "specificity": 0.43162393162393164,
+      "balanced_accuracy": 0.7132478632478633
+    },
+    {
+      "threshold": 0.13,
+      "tn": 102,
+      "fp": 132,
+      "fn": 2,
+      "tp": 388,
+      "sensitivity": 0.9948717948717949,
+      "specificity": 0.4358974358974359,
+      "balanced_accuracy": 0.7153846153846154
+    },
+    {
+      "threshold": 0.14,
+      "tn": 105,
+      "fp": 129,
+      "fn": 2,
+      "tp": 388,
+      "sensitivity": 0.9948717948717949,
+      "specificity": 0.44871794871794873,
+      "balanced_accuracy": 0.7217948717948718
+    },
+    {
+      "threshold": 0.15,
+      "tn": 110,
+      "fp": 124,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.4700854700854701,
+      "balanced_accuracy": 0.7311965811965813
+    },
+    {
+      "threshold": 0.16,
+      "tn": 115,
+      "fp": 119,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.49145299145299143,
+      "balanced_accuracy": 0.7418803418803419
+    },
+    {
+      "threshold": 0.17,
+      "tn": 116,
+      "fp": 118,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.49572649572649574,
+      "balanced_accuracy": 0.744017094017094
+    },
+    {
+      "threshold": 0.18,
+      "tn": 116,
+      "fp": 118,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.49572649572649574,
+      "balanced_accuracy": 0.744017094017094
+    },
+    {
+      "threshold": 0.19,
+      "tn": 118,
+      "fp": 116,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.5042735042735043,
+      "balanced_accuracy": 0.7482905982905983
+    },
+    {
+      "threshold": 0.2,
+      "tn": 120,
+      "fp": 114,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.5128205128205128,
+      "balanced_accuracy": 0.7525641025641026
+    },
+    {
+      "threshold": 0.21,
+      "tn": 122,
+      "fp": 112,
+      "fn": 3,
+      "tp": 387,
+      "sensitivity": 0.9923076923076923,
+      "specificity": 0.5213675213675214,
+      "balanced_accuracy": 0.7568376068376068
+    },
+    {
+      "threshold": 0.22,
+      "tn": 125,
+      "fp": 109,
+      "fn": 4,
+      "tp": 386,
+      "sensitivity": 0.9897435897435898,
+      "specificity": 0.5341880341880342,
+      "balanced_accuracy": 0.7619658119658119
+    },
+    {
+      "threshold": 0.23,
+      "tn": 127,
+      "fp": 107,
+      "fn": 5,
+      "tp": 385,
+      "sensitivity": 0.9871794871794872,
+      "specificity": 0.5427350427350427,
+      "balanced_accuracy": 0.7649572649572649
+    },
+    {
+      "threshold": 0.24,
+      "tn": 128,
+      "fp": 106,
+      "fn": 5,
+      "tp": 385,
+      "sensitivity": 0.9871794871794872,
+      "specificity": 0.5470085470085471,
+      "balanced_accuracy": 0.7670940170940171
+    },
+    {
+      "threshold": 0.25,
+      "tn": 130,
+      "fp": 104,
+      "fn": 5,
+      "tp": 385,
+      "sensitivity": 0.9871794871794872,
+      "specificity": 0.5555555555555556,
+      "balanced_accuracy": 0.7713675213675214
+    },
+    {
+      "threshold": 0.26,
+      "tn": 130,
+      "fp": 104,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.5555555555555556,
+      "balanced_accuracy": 0.7700854700854701
+    },
+    {
+      "threshold": 0.27,
+      "tn": 131,
+      "fp": 103,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.5598290598290598,
+      "balanced_accuracy": 0.7722222222222223
+    },
+    {
+      "threshold": 0.28,
+      "tn": 134,
+      "fp": 100,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.5726495726495726,
+      "balanced_accuracy": 0.7786324786324786
+    },
+    {
+      "threshold": 0.29,
+      "tn": 136,
+      "fp": 98,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.5811965811965812,
+      "balanced_accuracy": 0.782905982905983
+    },
+    {
+      "threshold": 0.3,
+      "tn": 137,
+      "fp": 97,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.5854700854700855,
+      "balanced_accuracy": 0.7850427350427351
+    },
+    {
+      "threshold": 0.31,
+      "tn": 138,
+      "fp": 96,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.5897435897435898,
+      "balanced_accuracy": 0.7871794871794873
+    },
+    {
+      "threshold": 0.32,
+      "tn": 141,
+      "fp": 93,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6025641025641025,
+      "balanced_accuracy": 0.7935897435897437
+    },
+    {
+      "threshold": 0.33,
+      "tn": 145,
+      "fp": 89,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6196581196581197,
+      "balanced_accuracy": 0.8021367521367522
+    },
+    {
+      "threshold": 0.34,
+      "tn": 145,
+      "fp": 89,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6196581196581197,
+      "balanced_accuracy": 0.8021367521367522
+    },
+    {
+      "threshold": 0.35,
+      "tn": 145,
+      "fp": 89,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6196581196581197,
+      "balanced_accuracy": 0.8021367521367522
+    },
+    {
+      "threshold": 0.36,
+      "tn": 147,
+      "fp": 87,
+      "fn": 6,
+      "tp": 384,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6282051282051282,
+      "balanced_accuracy": 0.8064102564102564
+    },
+    {
+      "threshold": 0.37,
+      "tn": 151,
+      "fp": 83,
+      "fn": 7,
+      "tp": 383,
+      "sensitivity": 0.982051282051282,
+      "specificity": 0.6452991452991453,
+      "balanced_accuracy": 0.8136752136752137
+    },
+    {
+      "threshold": 0.38,
+      "tn": 152,
+      "fp": 82,
+      "fn": 8,
+      "tp": 382,
+      "sensitivity": 0.9794871794871794,
+      "specificity": 0.6495726495726496,
+      "balanced_accuracy": 0.8145299145299145
+    },
+    {
+      "threshold": 0.39,
+      "tn": 153,
+      "fp": 81,
+      "fn": 8,
+      "tp": 382,
+      "sensitivity": 0.9794871794871794,
+      "specificity": 0.6538461538461539,
+      "balanced_accuracy": 0.8166666666666667
+    },
+    {
+      "threshold": 0.4,
+      "tn": 155,
+      "fp": 79,
+      "fn": 8,
+      "tp": 382,
+      "sensitivity": 0.9794871794871794,
+      "specificity": 0.6623931623931624,
+      "balanced_accuracy": 0.8209401709401709
+    },
+    {
+      "threshold": 0.41,
+      "tn": 155,
+      "fp": 79,
+      "fn": 8,
+      "tp": 382,
+      "sensitivity": 0.9794871794871794,
+      "specificity": 0.6623931623931624,
+      "balanced_accuracy": 0.8209401709401709
+    },
+    {
+      "threshold": 0.42,
+      "tn": 155,
+      "fp": 79,
+      "fn": 9,
+      "tp": 381,
+      "sensitivity": 0.9769230769230769,
+      "specificity": 0.6623931623931624,
+      "balanced_accuracy": 0.8196581196581196
+    },
+    {
+      "threshold": 0.43,
+      "tn": 155,
+      "fp": 79,
+      "fn": 10,
+      "tp": 380,
+      "sensitivity": 0.9743589743589743,
+      "specificity": 0.6623931623931624,
+      "balanced_accuracy": 0.8183760683760684
+    },
+    {
+      "threshold": 0.44,
+      "tn": 156,
+      "fp": 78,
+      "fn": 10,
+      "tp": 380,
+      "sensitivity": 0.9743589743589743,
+      "specificity": 0.6666666666666666,
+      "balanced_accuracy": 0.8205128205128205
+    },
+    {
+      "threshold": 0.45,
+      "tn": 157,
+      "fp": 77,
+      "fn": 10,
+      "tp": 380,
+      "sensitivity": 0.9743589743589743,
+      "specificity": 0.6709401709401709,
+      "balanced_accuracy": 0.8226495726495726
+    },
+    {
+      "threshold": 0.46,
+      "tn": 158,
+      "fp": 76,
+      "fn": 10,
+      "tp": 380,
+      "sensitivity": 0.9743589743589743,
+      "specificity": 0.6752136752136753,
+      "balanced_accuracy": 0.8247863247863247
+    },
+    {
+      "threshold": 0.47,
+      "tn": 158,
+      "fp": 76,
+      "fn": 10,
+      "tp": 380,
+      "sensitivity": 0.9743589743589743,
+      "specificity": 0.6752136752136753,
+      "balanced_accuracy": 0.8247863247863247
+    },
+    {
+      "threshold": 0.48,
+      "tn": 158,
+      "fp": 76,
+      "fn": 11,
+      "tp": 379,
+      "sensitivity": 0.9717948717948718,
+      "specificity": 0.6752136752136753,
+      "balanced_accuracy": 0.8235042735042735
+    },
+    {
+      "threshold": 0.49,
+      "tn": 159,
+      "fp": 75,
+      "fn": 13,
+      "tp": 377,
+      "sensitivity": 0.9666666666666667,
+      "specificity": 0.6794871794871795,
+      "balanced_accuracy": 0.823076923076923
+    },
+    {
+      "threshold": 0.5,
+      "tn": 159,
+      "fp": 75,
+      "fn": 14,
+      "tp": 376,
+      "sensitivity": 0.9641025641025641,
+      "specificity": 0.6794871794871795,
+      "balanced_accuracy": 0.8217948717948718
+    },
+    {
+      "threshold": 0.51,
+      "tn": 160,
+      "fp": 74,
+      "fn": 16,
+      "tp": 374,
+      "sensitivity": 0.958974358974359,
+      "specificity": 0.6837606837606838,
+      "balanced_accuracy": 0.8213675213675213
+    },
+    {
+      "threshold": 0.52,
+      "tn": 164,
+      "fp": 70,
+      "fn": 16,
+      "tp": 374,
+      "sensitivity": 0.958974358974359,
+      "specificity": 0.7008547008547008,
+      "balanced_accuracy": 0.8299145299145299
+    },
+    {
+      "threshold": 0.53,
+      "tn": 165,
+      "fp": 69,
+      "fn": 17,
+      "tp": 373,
+      "sensitivity": 0.9564102564102565,
+      "specificity": 0.7051282051282052,
+      "balanced_accuracy": 0.8307692307692308
+    },
+    {
+      "threshold": 0.54,
+      "tn": 167,
+      "fp": 67,
+      "fn": 18,
+      "tp": 372,
+      "sensitivity": 0.9538461538461539,
+      "specificity": 0.7136752136752137,
+      "balanced_accuracy": 0.8337606837606838
+    },
+    {
+      "threshold": 0.55,
+      "tn": 168,
+      "fp": 66,
+      "fn": 19,
+      "tp": 371,
+      "sensitivity": 0.9512820512820512,
+      "specificity": 0.717948717948718,
+      "balanced_accuracy": 0.8346153846153845
+    },
+    {
+      "threshold": 0.56,
+      "tn": 168,
+      "fp": 66,
+      "fn": 22,
+      "tp": 368,
+      "sensitivity": 0.9435897435897436,
+      "specificity": 0.717948717948718,
+      "balanced_accuracy": 0.8307692307692307
+    },
+    {
+      "threshold": 0.57,
+      "tn": 169,
+      "fp": 65,
+      "fn": 24,
+      "tp": 366,
+      "sensitivity": 0.9384615384615385,
+      "specificity": 0.7222222222222222,
+      "balanced_accuracy": 0.8303418803418803
+    },
+    {
+      "threshold": 0.58,
+      "tn": 170,
+      "fp": 64,
+      "fn": 26,
+      "tp": 364,
+      "sensitivity": 0.9333333333333333,
+      "specificity": 0.7264957264957265,
+      "balanced_accuracy": 0.8299145299145299
+    },
+    {
+      "threshold": 0.59,
+      "tn": 171,
+      "fp": 63,
+      "fn": 28,
+      "tp": 362,
+      "sensitivity": 0.9282051282051282,
+      "specificity": 0.7307692307692307,
+      "balanced_accuracy": 0.8294871794871794
+    },
+    {
+      "threshold": 0.6,
+      "tn": 172,
+      "fp": 62,
+      "fn": 29,
+      "tp": 361,
+      "sensitivity": 0.9256410256410257,
+      "specificity": 0.7350427350427351,
+      "balanced_accuracy": 0.8303418803418804
+    },
+    {
+      "threshold": 0.61,
+      "tn": 174,
+      "fp": 60,
+      "fn": 29,
+      "tp": 361,
+      "sensitivity": 0.9256410256410257,
+      "specificity": 0.7435897435897436,
+      "balanced_accuracy": 0.8346153846153846
+    },
+    {
+      "threshold": 0.62,
+      "tn": 176,
+      "fp": 58,
+      "fn": 29,
+      "tp": 361,
+      "sensitivity": 0.9256410256410257,
+      "specificity": 0.7521367521367521,
+      "balanced_accuracy": 0.8388888888888889
+    },
+    {
+      "threshold": 0.63,
+      "tn": 176,
+      "fp": 58,
+      "fn": 30,
+      "tp": 360,
+      "sensitivity": 0.9230769230769231,
+      "specificity": 0.7521367521367521,
+      "balanced_accuracy": 0.8376068376068376
+    },
+    {
+      "threshold": 0.64,
+      "tn": 178,
+      "fp": 56,
+      "fn": 30,
+      "tp": 360,
+      "sensitivity": 0.9230769230769231,
+      "specificity": 0.7606837606837606,
+      "balanced_accuracy": 0.8418803418803419
+    },
+    {
+      "threshold": 0.65,
+      "tn": 179,
+      "fp": 55,
+      "fn": 31,
+      "tp": 359,
+      "sensitivity": 0.9205128205128205,
+      "specificity": 0.7649572649572649,
+      "balanced_accuracy": 0.8427350427350426
+    },
+    {
+      "threshold": 0.66,
+      "tn": 179,
+      "fp": 55,
+      "fn": 32,
+      "tp": 358,
+      "sensitivity": 0.9179487179487179,
+      "specificity": 0.7649572649572649,
+      "balanced_accuracy": 0.8414529914529914
+    },
+    {
+      "threshold": 0.67,
+      "tn": 181,
+      "fp": 53,
+      "fn": 33,
+      "tp": 357,
+      "sensitivity": 0.9153846153846154,
+      "specificity": 0.7735042735042735,
+      "balanced_accuracy": 0.8444444444444444
+    },
+    {
+      "threshold": 0.68,
+      "tn": 182,
+      "fp": 52,
+      "fn": 34,
+      "tp": 356,
+      "sensitivity": 0.9128205128205128,
+      "specificity": 0.7777777777777778,
+      "balanced_accuracy": 0.8452991452991453
+    },
+    {
+      "threshold": 0.69,
+      "tn": 182,
+      "fp": 52,
+      "fn": 36,
+      "tp": 354,
+      "sensitivity": 0.9076923076923077,
+      "specificity": 0.7777777777777778,
+      "balanced_accuracy": 0.8427350427350427
+    },
+    {
+      "threshold": 0.7,
+      "tn": 182,
+      "fp": 52,
+      "fn": 36,
+      "tp": 354,
+      "sensitivity": 0.9076923076923077,
+      "specificity": 0.7777777777777778,
+      "balanced_accuracy": 0.8427350427350427
+    },
+    {
+      "threshold": 0.71,
+      "tn": 182,
+      "fp": 52,
+      "fn": 36,
+      "tp": 354,
+      "sensitivity": 0.9076923076923077,
+      "specificity": 0.7777777777777778,
+      "balanced_accuracy": 0.8427350427350427
+    },
+    {
+      "threshold": 0.72,
+      "tn": 182,
+      "fp": 52,
+      "fn": 37,
+      "tp": 353,
+      "sensitivity": 0.9051282051282051,
+      "specificity": 0.7777777777777778,
+      "balanced_accuracy": 0.8414529914529915
+    },
+    {
+      "threshold": 0.73,
+      "tn": 184,
+      "fp": 50,
+      "fn": 37,
+      "tp": 353,
+      "sensitivity": 0.9051282051282051,
+      "specificity": 0.7863247863247863,
+      "balanced_accuracy": 0.8457264957264957
+    },
+    {
+      "threshold": 0.74,
+      "tn": 185,
+      "fp": 49,
+      "fn": 39,
+      "tp": 351,
+      "sensitivity": 0.9,
+      "specificity": 0.7905982905982906,
+      "balanced_accuracy": 0.8452991452991453
+    },
+    {
+      "threshold": 0.75,
+      "tn": 187,
+      "fp": 47,
+      "fn": 41,
+      "tp": 349,
+      "sensitivity": 0.8948717948717949,
+      "specificity": 0.7991452991452992,
+      "balanced_accuracy": 0.8470085470085471
+    },
+    {
+      "threshold": 0.76,
+      "tn": 187,
+      "fp": 47,
+      "fn": 43,
+      "tp": 347,
+      "sensitivity": 0.8897435897435897,
+      "specificity": 0.7991452991452992,
+      "balanced_accuracy": 0.8444444444444444
+    },
+    {
+      "threshold": 0.77,
+      "tn": 190,
+      "fp": 44,
+      "fn": 43,
+      "tp": 347,
+      "sensitivity": 0.8897435897435897,
+      "specificity": 0.811965811965812,
+      "balanced_accuracy": 0.8508547008547008
+    },
+    {
+      "threshold": 0.78,
+      "tn": 190,
+      "fp": 44,
+      "fn": 45,
+      "tp": 345,
+      "sensitivity": 0.8846153846153846,
+      "specificity": 0.811965811965812,
+      "balanced_accuracy": 0.8482905982905983
+    },
+    {
+      "threshold": 0.79,
+      "tn": 190,
+      "fp": 44,
+      "fn": 46,
+      "tp": 344,
+      "sensitivity": 0.882051282051282,
+      "specificity": 0.811965811965812,
+      "balanced_accuracy": 0.847008547008547
+    },
+    {
+      "threshold": 0.8,
+      "tn": 190,
+      "fp": 44,
+      "fn": 47,
+      "tp": 343,
+      "sensitivity": 0.8794871794871795,
+      "specificity": 0.811965811965812,
+      "balanced_accuracy": 0.8457264957264957
+    },
+    {
+      "threshold": 0.81,
+      "tn": 191,
+      "fp": 43,
+      "fn": 49,
+      "tp": 341,
+      "sensitivity": 0.8743589743589744,
+      "specificity": 0.8162393162393162,
+      "balanced_accuracy": 0.8452991452991453
+    },
+    {
+      "threshold": 0.82,
+      "tn": 194,
+      "fp": 40,
+      "fn": 51,
+      "tp": 339,
+      "sensitivity": 0.8692307692307693,
+      "specificity": 0.8290598290598291,
+      "balanced_accuracy": 0.8491452991452992
+    },
+    {
+      "threshold": 0.83,
+      "tn": 196,
+      "fp": 38,
+      "fn": 51,
+      "tp": 339,
+      "sensitivity": 0.8692307692307693,
+      "specificity": 0.8376068376068376,
+      "balanced_accuracy": 0.8534188034188035
+    },
+    {
+      "threshold": 0.84,
+      "tn": 198,
+      "fp": 36,
+      "fn": 52,
+      "tp": 338,
+      "sensitivity": 0.8666666666666667,
+      "specificity": 0.8461538461538461,
+      "balanced_accuracy": 0.8564102564102565
+    },
+    {
+      "threshold": 0.85,
+      "tn": 202,
+      "fp": 32,
+      "fn": 57,
+      "tp": 333,
+      "sensitivity": 0.8538461538461538,
+      "specificity": 0.8632478632478633,
+      "balanced_accuracy": 0.8585470085470086
+    },
+    {
+      "threshold": 0.86,
+      "tn": 204,
+      "fp": 30,
+      "fn": 58,
+      "tp": 332,
+      "sensitivity": 0.8512820512820513,
+      "specificity": 0.8717948717948718,
+      "balanced_accuracy": 0.8615384615384616
+    },
+    {
+      "threshold": 0.87,
+      "tn": 205,
+      "fp": 29,
+      "fn": 63,
+      "tp": 327,
+      "sensitivity": 0.8384615384615385,
+      "specificity": 0.8760683760683761,
+      "balanced_accuracy": 0.8572649572649573
+    },
+    {
+      "threshold": 0.88,
+      "tn": 206,
+      "fp": 28,
+      "fn": 68,
+      "tp": 322,
+      "sensitivity": 0.8256410256410256,
+      "specificity": 0.8803418803418803,
+      "balanced_accuracy": 0.852991452991453
+    },
+    {
+      "threshold": 0.89,
+      "tn": 208,
+      "fp": 26,
+      "fn": 76,
+      "tp": 314,
+      "sensitivity": 0.8051282051282052,
+      "specificity": 0.8888888888888888,
+      "balanced_accuracy": 0.847008547008547
+    },
+    {
+      "threshold": 0.9,
+      "tn": 209,
+      "fp": 25,
+      "fn": 81,
+      "tp": 309,
+      "sensitivity": 0.7923076923076923,
+      "specificity": 0.8931623931623932,
+      "balanced_accuracy": 0.8427350427350427
+    },
+    {
+      "threshold": 0.91,
+      "tn": 210,
+      "fp": 24,
+      "fn": 85,
+      "tp": 305,
+      "sensitivity": 0.782051282051282,
+      "specificity": 0.8974358974358975,
+      "balanced_accuracy": 0.8397435897435898
+    },
+    {
+      "threshold": 0.92,
+      "tn": 214,
+      "fp": 20,
+      "fn": 90,
+      "tp": 300,
+      "sensitivity": 0.7692307692307693,
+      "specificity": 0.9145299145299145,
+      "balanced_accuracy": 0.8418803418803419
+    },
+    {
+      "threshold": 0.93,
+      "tn": 215,
+      "fp": 19,
+      "fn": 97,
+      "tp": 293,
+      "sensitivity": 0.7512820512820513,
+      "specificity": 0.9188034188034188,
+      "balanced_accuracy": 0.835042735042735
+    },
+    {
+      "threshold": 0.94,
+      "tn": 216,
+      "fp": 18,
+      "fn": 104,
+      "tp": 286,
+      "sensitivity": 0.7333333333333333,
+      "specificity": 0.9230769230769231,
+      "balanced_accuracy": 0.8282051282051281
+    },
+    {
+      "threshold": 0.95,
+      "tn": 218,
+      "fp": 16,
+      "fn": 123,
+      "tp": 267,
+      "sensitivity": 0.6846153846153846,
+      "specificity": 0.9316239316239316,
+      "balanced_accuracy": 0.8081196581196581
+    },
+    {
+      "threshold": 0.96,
+      "tn": 219,
+      "fp": 15,
+      "fn": 138,
+      "tp": 252,
+      "sensitivity": 0.6461538461538462,
+      "specificity": 0.9358974358974359,
+      "balanced_accuracy": 0.7910256410256411
+    },
+    {
+      "threshold": 0.97,
+      "tn": 219,
+      "fp": 15,
+      "fn": 153,
+      "tp": 237,
+      "sensitivity": 0.6076923076923076,
+      "specificity": 0.9358974358974359,
+      "balanced_accuracy": 0.7717948717948717
+    },
+    {
+      "threshold": 0.98,
+      "tn": 221,
+      "fp": 13,
+      "fn": 179,
+      "tp": 211,
+      "sensitivity": 0.541025641025641,
+      "specificity": 0.9444444444444444,
+      "balanced_accuracy": 0.7427350427350428
+    },
+    {
+      "threshold": 0.99,
+      "tn": 224,
+      "fp": 10,
+      "fn": 219,
+      "tp": 171,
+      "sensitivity": 0.43846153846153846,
+      "specificity": 0.9572649572649573,
+      "balanced_accuracy": 0.6978632478632478
+    }
+  ]
+}
