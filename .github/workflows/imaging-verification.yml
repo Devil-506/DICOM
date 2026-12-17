@@ -1,0 +1,26 @@
+name: Imaging verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-viewer.txt
+      - run: python -m pip install -r requirements-viewer.txt
+      - run: python -m unittest discover -v
+      - run: python demo.py
+      - run: python -m py_compile viewer.py pneumonia.py TDM2.py
