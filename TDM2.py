@@ -19,17 +19,31 @@ def ouvrir_dossier():
 def window_image(img, window_center, window_width, intercept, slope, rescale=False):
     """Applique le fenêtrage d’une image DICOM selon les paramètres donnés."""
     # Calculer en flottant pour éviter les débordements des pixels entiers.
-    img_hu = np.asarray(img, dtype=np.float64) * float(slope) + float(intercept)
+    pixels = np.asarray(img, dtype=np.float64)
+    slope, intercept = float(slope), float(intercept)
+    if pixels.size == 0 or not np.isfinite(pixels).all():
+        raise ValueError("Les pixels doivent être non vides et finis.")
+    if not np.isfinite([slope, intercept]).all() or slope == 0:
+        raise ValueError("La conversion HU doit être finie et la pente non nulle.")
+    with np.errstate(over='ignore', invalid='ignore'):
+        img_hu = pixels * slope + intercept
+    if not np.isfinite(img_hu).all():
+        raise ValueError("Conversion HU hors limites.")
     if window_center is None:
         window_center = (img_hu.min() + img_hu.max()) / 2
     if window_width is None:
         window_width = max(1.0, np.ptp(img_hu))
+    window_center, window_width = float(window_center), float(window_width)
+    if not np.isfinite(window_center):
+        raise ValueError("Le centre de fenêtre doit être fini.")
     if not np.isfinite(window_width) or window_width <= 0:
         raise ValueError("La largeur de fenêtre doit être finie et positive.")
 
     # Calcul des limites de fenêtre
     img_min = window_center - (window_width / 2)
     img_max = window_center + (window_width / 2)
+    if not np.isfinite([img_min, img_max]).all() or img_max <= img_min:
+        raise ValueError("Limites de fenêtre non représentables.")
 
     # Appliquer les limites
     img_windowed = np.clip(img_hu, img_min, img_max)
