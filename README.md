@@ -1,6 +1,6 @@
 # Imagerie médicale · Visionneuse DICOM et classification de radiographies
 
-[← Portfolio biomédical / Biomedical engineering portfolio](https://github.com/Devil-506/ai_chatbot_frontend/blob/main/PORTFOLIO.md)
+[← Profil GitHub / GitHub profile](https://github.com/Devil-506)
 
 [**Essayer le laboratoire de seuils**](https://ai-chatbot-frontend-bay.vercel.app/labs/seuil.html) · [Essayer le scanner](https://ai-chatbot-frontend-bay.vercel.app/labs/scanner.html) · [Protocole, résultats et limites](research/README.md) · [Code du modèle](pneumonia.py)
 
