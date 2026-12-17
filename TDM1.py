@@ -35,8 +35,8 @@ def afficher_images_dicom(chemin_dossier):
         try:
             # Lire le fichier DICOM
             dicom_data = pydicom.dcmread(fichier_path)
-            dicom_data_list.append(dicom_data)
             img = dicom_data.pixel_array
+            dicom_data_list.append(dicom_data)
             img1.append(img)
 
             nb_images += 1
@@ -54,7 +54,7 @@ def afficher_images_dicom(chemin_dossier):
 #Affichage des images DICOM sur la meme figure
     cols = 15  # Nombre de colonnes dans la figure
     rows =10
-    for i in range(nb_images):
+    for i in range(min(nb_images, rows * cols)):
         plt.subplot(rows, cols, i + 1)
         plt.imshow(img1[i], cmap=plt.cm.gray)
         plt.title(f"Image {i + 1}")
@@ -71,28 +71,15 @@ def afficher_images_dicom(chemin_dossier):
 chemin_dossier = ouvrir_dossier()
 # Appeler la fonction pour afficher les images
 if chemin_dossier:
-    img,dicom_data_list = afficher_images_dicom(chemin_dossier)
-    #print(dicom_data_list)
-    #Accéder à une image spécifique
-    index =17# Index de l'image que vous voulez afficher
-    image=img[index]
-    # Afficher l'image spécifique
-    plt.figure()
-    plt.imshow(image, cmap=plt.cm.gray)
-    plt.title(f"Image {index}")
-    plt.axis('off')  # Désactiver les axes
-    plt.show()
-    epaisseur_coupe = dicom_data_list[index].SliceThickness
-    print(f"L'épaisseur de coupe pour l'image {index} est : {epaisseur_coupe} mm")
-    modalite = dicom_data_list[index].Modality
-    print(f"La modalité de l'image  {index} est : {modalite}")
-    #TR=dicom_data_list[index].RepetitionTime
-    #print(f"Le temps de répetition pour l'image {index} est : {TR} ms")
-    largeur =dicom_data_list[index].WindowWidth
-    print(f"La largeur de la fenetre  {index} est : {largeur}")
-    centre = dicom_data_list[index].WindowCenter
-    print(f"Le centre de la fenetre  {index} est : {centre}")
-    slope = dicom_data_list[index].RescaleSlope
-    print(f"Le slop  {index} est : {slope}")
-    intercept = dicom_data_list[index].RescaleIntercept
-    print(f"intercept  {index} est : {intercept}")
+    result = afficher_images_dicom(chemin_dossier)
+    if result is not None:
+        img, dicom_data_list = result
+        index = min(17, len(img) - 1)
+        plt.figure()
+        plt.imshow(img[index], cmap="gray")
+        plt.title(f"Image {index + 1}")
+        plt.axis("off")
+        plt.show()
+        for field in ("SliceThickness", "Modality", "WindowWidth", "WindowCenter",
+                      "RescaleSlope", "RescaleIntercept"):
+            print(field, getattr(dicom_data_list[index], field, "Non renseigné"))

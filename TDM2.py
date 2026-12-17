@@ -1,5 +1,4 @@
 import os
-import easygui
 import matplotlib.pyplot as plt
 import pydicom
 import numpy as np
@@ -7,6 +6,7 @@ import numpy as np
 ############################### Ouvrir un dossier
 def ouvrir_dossier():
     """Ouvre une boîte de dialogue pour sélectionner un dossier."""
+    import easygui
     chemin_dossier = easygui.diropenbox(title="Sélectionner un dossier DICOM")
     if chemin_dossier:
         print("Dossier sélectionné :", chemin_dossier)
@@ -18,8 +18,14 @@ def ouvrir_dossier():
 ################################ Fonction : Fenêtrage des images TDM
 def window_image(img, window_center, window_width, intercept, slope, rescale=False):
     """Applique le fenêtrage d’une image DICOM selon les paramètres donnés."""
-    # Conversion en unités HU
-    img_hu = img * slope + intercept
+    # Calculer en flottant pour éviter les débordements des pixels entiers.
+    img_hu = np.asarray(img, dtype=np.float64) * float(slope) + float(intercept)
+    if window_center is None:
+        window_center = (img_hu.min() + img_hu.max()) / 2
+    if window_width is None:
+        window_width = max(1.0, np.ptp(img_hu))
+    if not np.isfinite(window_width) or window_width <= 0:
+        raise ValueError("La largeur de fenêtre doit être finie et positive.")
 
     # Calcul des limites de fenêtre
     img_min = window_center - (window_width / 2)
@@ -54,8 +60,8 @@ def afficher_images_dicom(chemin_dossier):
             img = dicom_data.pixel_array
 
             # Récupérer les métadonnées avec valeurs par défaut
-            window_center = getattr(dicom_data, 'WindowCenter', np.mean(img))
-            window_width = getattr(dicom_data, 'WindowWidth', np.ptp(img))
+            window_center = getattr(dicom_data, 'WindowCenter', None)
+            window_width = getattr(dicom_data, 'WindowWidth', None)
             intercept = getattr(dicom_data, 'RescaleIntercept', 0)
             slope = getattr(dicom_data, 'RescaleSlope', 1)
 

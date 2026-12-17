@@ -3,6 +3,7 @@ import easygui
 import matplotlib.pyplot as plt
 import pydicom
 import numpy as np
+from TDM2 import window_image
 
 
 ############################### Ouvrir un dossier
@@ -16,22 +17,8 @@ def ouvrir_dossier():
         return None
 
 
-################################ Fonction de transformation en HU (sans fenêtrage)
-def convertir_en_HU(img, intercept, slope):
-    return (img * slope + intercept)
 
 
-################################ Fonction de fenêtrage pour l'affichage
-def window_image(img, window_center, window_width):
-    img_min = window_center - window_width // 2
-    img_max = window_center + window_width // 2
-    img[img < img_min] = img_min
-    img[img > img_max] = img_max
-
-    return img
-
-
-################################ Afficher des images scanner fenêtrées
 def afficher_images_dicom(chemin_dossier):
     if not chemin_dossier or not os.path.exists(chemin_dossier):
         print("Dossier invalide ou non sélectionné.")
@@ -46,8 +33,8 @@ def afficher_images_dicom(chemin_dossier):
         try:
             dicom_data = pydicom.dcmread(fichier_path)
             img = dicom_data.pixel_array
-            window_center = dicom_data.WindowCenter if hasattr(dicom_data, 'WindowCenter') else np.mean(img)
-            window_width = dicom_data.WindowWidth if hasattr(dicom_data, 'WindowWidth') else np.ptp(img)
+            window_center = dicom_data.WindowCenter if hasattr(dicom_data, 'WindowCenter') else None
+            window_width = dicom_data.WindowWidth if hasattr(dicom_data, 'WindowWidth') else None
             intercept = dicom_data.RescaleIntercept if hasattr(dicom_data, 'RescaleIntercept') else 0
             slope = dicom_data.RescaleSlope if hasattr(dicom_data, 'RescaleSlope') else 1
 
@@ -56,10 +43,9 @@ def afficher_images_dicom(chemin_dossier):
             if isinstance(window_width, pydicom.multival.MultiValue):
                 window_width = window_width[0]
 
-            # Convertir l'image en HU (avant le fenêtrage)
-            img_HU = convertir_en_HU(img, intercept, slope)
-            # Appliquer le fenêtrage pour l'affichage
-            image_fenetree = window_image(img_HU.copy(), window_center, window_width)
+            image_fenetree, img_HU = window_image(
+                img, window_center, window_width, intercept, slope
+            )
             images_fenetrees.append((img_HU, image_fenetree))
         except Exception as e:
             print(f"Erreur lors de la lecture de {fichier}: {e}")
@@ -89,7 +75,7 @@ def tracer_formes(images):
     img_HU, image_fenetree = images  # image en HU et image fenêtrée pour affichage
     fig, ax = plt.subplots()
     ax.imshow(image_fenetree, cmap=plt.cm.gray)
-    ax.set_title("Cliquez pour dessiner les formes (Double-cliquez pour finir chaque forme)")
+    ax.set_title("Tracez chaque région en maintenant le bouton de la souris enfoncé")
     ax.axis('off')
 
     # Ajouter 7 couleurs pour chaque ROI
@@ -156,7 +142,7 @@ def tracer_formes(images):
     def tracer_symetrie(ax, image, points_x, points_y, color):
         # Calculer la symétrie selon l'axe vertical (milieu de l'image)
         largeur_image = image.shape[1]
-        points_x_sym = [largeur_image - x for x in points_x]
+        points_x_sym = [largeur_image - 1 - x for x in points_x]
         points_y_sym = points_y  # Les y restent les mêmes
 
         # Tracer la forme symétrique
@@ -194,7 +180,7 @@ if chemin_dossier:
         print("Nombre d'images fenêtrées :", len(images_fenetrees))
 
         # Accéder à une image spécifique
-        index = 10  # Index de l'image que vous voulez afficher
+        index = min(10, len(images_fenetrees) - 1)  # Index de l'image que vous voulez afficher
         image_specifique = images_fenetrees[index]
 
         # Dessiner sept formes avec leurs symétries
