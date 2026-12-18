@@ -91,13 +91,17 @@ if (DATA / "test.parquet").exists():
                   "Faux positifs": pred & (labels == 0), "Faux négatifs": ~pred & (labels == 1)}
         group = st.selectbox("Sélection au seuil de validation", list(groups))
         indices = np.flatnonzero(groups[group])
-        index = indices[st.slider("Exemple", 1, len(indices), 1) - 1]
-        names = ["normal", "pneumonie"]
-        st.metric("Score du modèle", f"{scores[index]:.4f}")
-        st.write(f"Classe prédite **{names[int(pred[index])]}** · Référence **{names[labels[index]]}**")
-        if pred[index] != labels[index]:
-            st.warning("Erreur de classification sur cet exemple.")
-    left.image(images[index], caption=f"PneumoniaMNIST · test #{index} · 224 × 224 pixels", width=320)
+        if len(indices) == 0:
+            st.info("Aucun exemple dans cette catégorie. Sélectionnez un autre groupe.")
+        else:
+            index = int(indices[0]) if len(indices) == 1 else int(indices[st.slider("Exemple", 1, len(indices), 1, key=f"case-{group}") - 1])
+            names = ["normal", "pneumonie"]
+            st.metric("Score du modèle", f"{scores[index]:.4f}")
+            st.write(f"Classe prédite **{names[int(pred[index])]}** · Référence **{names[labels[index]]}**")
+            if pred[index] != labels[index]:
+                st.warning("Erreur de classification sur cet exemple.")
+    if len(indices):
+        left.image(images[index], caption=f"PneumoniaMNIST · test #{index} · 224 × 224 pixels", width=320)
 else:
     st.info("Pour explorer les images de test, lancez python pneumonia.py samples puis rechargez la page.")
 
