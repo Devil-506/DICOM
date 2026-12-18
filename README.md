@@ -2,7 +2,7 @@
 
 [← Profil GitHub / GitHub profile](https://github.com/Devil-506)
 
-[**Essayer le laboratoire de seuils**](https://ai-chatbot-frontend-bay.vercel.app/labs/seuil.html) · [Essayer le scanner](https://ai-chatbot-frontend-bay.vercel.app/labs/scanner.html) · [Protocole, résultats et limites](research/README.md) · [Code du modèle](pneumonia.py)
+[**Essayer le laboratoire de seuils**](https://dicom-ten.vercel.app/seuil.html) · [Essayer le scanner](https://dicom-ten.vercel.app/scanner.html) · [Protocole, résultats et limites](research/README.md) · [Code du modèle](pneumonia.py)
 
 La visionneuse propose deux expériences indépendantes.
 
